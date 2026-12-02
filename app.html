@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AURO</title>
+<meta name="description" content="Trade Hyperliquid's stock and crypto perps from your own wallet, through any broker. Every fill gets a receipt.">
+<meta name="theme-color" content="#efe9dc">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AURO">
+<meta property="og:description" content="The open broker protocol on Elysium.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css?v=1">
+<link rel="stylesheet" href="/assets/css/app.css?v=1">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Auro home"><span class="tile"><img src="/assets/img/mark-white.svg" alt=""></span><span class="serif">Auro</span></a>
+  <nav class="nav" id="nav" aria-label="Sections">
+    <a href="#/trade" data-r="trade">Trade</a>
+    <a href="#/markets" data-r="markets">Markets</a>
+    <a href="#/brokers" data-r="brokers">Brokers</a>
+    <a href="#/receipts" data-r="receipts">Receipts</a>
+    <a href="#/portfolio" data-r="portfolio">Portfolio</a>
+    <a href="#/protocol" data-r="protocol">Protocol</a>
+    <a href="#/status" data-r="status" class="st">Status</a>
+  </nav>
+  <div class="right">
+    <button class="bchip" id="bchip" type="button" hidden></button>
+    <button class="btn sm solid" id="connect" type="button">Connect</button>
+  </div>
+</header>
+<div class="ticker" id="ticker" aria-hidden="true"><div class="tk-in" id="tk"></div></div>
+<main id="view" tabindex="-1"></main>
+<script src="/assets/js/qrcode.min.js" defer></script>
+<script type="module" src="/assets/js/app.js?v=1"></script>
+</body>
+</html>

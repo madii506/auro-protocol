@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AURO</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efe9dc">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/css/base.css?v=2">
+<style>
+html,body{height:100%}body{overflow:hidden}
+.lost{position:fixed;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;pointer-events:none}
+.lost>*{pointer-events:auto}
+.lost .tile{width:72px;height:72px;border-radius:20px;margin-bottom:14px}
+.lost h1{margin:0;font:400 clamp(96px,16vw,200px)/.85 var(--serif);letter-spacing:-.03em}
+.lost p{margin:12px 0 24px;font-size:17px;color:var(--ink-2)}
+.lost .row{display:flex;gap:10px;justify-content:center}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main class="lost">
+  <span class="tile"><img src="/assets/img/mark-white.svg" alt=""></span>
+  <h1>404</h1>
+  <p>This drop sank. The page is not here.</p>
+  <div class="row"><a class="btn ghost" href="/">Home</a><a class="btn solid" href="/app">Enter <span class="arr">→</span></a></div>
+</main>
+</body>
+</html>
