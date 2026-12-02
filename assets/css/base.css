@@ -1,0 +1,81 @@
+/* AURO · shared tokens, type, buttons, the wallet sheet and toasts */
+@font-face{font-family:'AuroSerif';src:url(/assets/fonts/serif.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'AuroSans';src:url(/assets/fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'AuroMono';src:url(/assets/fonts/mono.woff2) format('woff2');font-display:swap}
+:root{
+  --paper:#efe9dc;--paper-hi:#f5f1e8;--paper-lo:#e7e0d0;--plate:#f8f5ee;
+  --ink:#17150f;--ink-2:#3b382f;--mute:#777163;--faint:#a49e8f;
+  --line:rgba(23,21,15,.14);--line-2:rgba(23,21,15,.075);
+  --lime:#b6ec3a;--green:#5fd36e;--teal:#26bf8c;--blue:#1b8ee0;--deep:#173f9e;
+  --buy:#0b9a70;--sell:#d24f2c;--buy-bg:rgba(11,154,112,.1);--sell-bg:rgba(210,79,44,.1);
+  --grad:linear-gradient(135deg,#b6ec3a 0%,#26bf8c 52%,#1b8ee0 100%);
+  --serif:'AuroSerif','Iowan Old Style',Georgia,serif;
+  --sans:'AuroSans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'AuroMono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:rgba(23,21,15,.18) transparent}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans);font-feature-settings:'cv11','ss01';overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:#cdf05c;color:var(--ink)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:'tnum','cv11'}
+.mono{font-family:var(--mono);font-size:.92em;letter-spacing:-.01em}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.up{color:var(--buy)}.dn{color:var(--sell)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the mark: a white helmet on the lime → blue tile */
+.tile{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--grad);flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.tile img{width:62%;height:62%;display:block}
+
+/* buttons */
+.btn{--h:46px;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:var(--h);padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-weight:560;font-size:15px;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--spring),background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn.solid{background:var(--ink);color:var(--paper-hi)}
+.btn.solid::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .35s;z-index:-1}
+.btn.solid:hover::before{opacity:1}
+.btn.solid:hover{color:var(--ink);border-color:transparent}
+.btn.ghost{border-color:var(--line);background:rgba(255,255,255,.35)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{--h:36px;padding:0 15px;font-size:13.5px}
+.btn.xs{--h:28px;padding:0 11px;font-size:12.5px}
+.btn[disabled]{opacity:.42;pointer-events:none}
+.btn .arr{transition:transform .35s var(--spring)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(38,191,140,.18)}
+.btn img.wi{width:20px;height:20px;border-radius:6px}
+
+/* wallet sheet */
+.sheet-bg{position:fixed;inset:0;z-index:90;background:rgba(23,21,15,.28);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}
+.sheet-bg.on{opacity:1}
+.sheet{width:min(420px,100%);background:var(--plate);border:1px solid var(--ink);border-radius:20px;padding:22px 22px 18px;transform:translateY(18px) scale(.97);transition:transform .45s var(--spring);box-shadow:8px 8px 0 rgba(23,21,15,.9)}
+.sheet-bg.on .sheet{transform:none}
+.sheet h3{margin:0 0 4px;font:400 34px/1 var(--serif);letter-spacing:-.01em}
+.sheet p{margin:0 0 16px;color:var(--mute);font-size:13.5px}
+.sheet .wl{display:grid;gap:8px}
+.sheet .wl button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:#fff;text-align:left;font-weight:560;transition:border-color .2s,transform .3s var(--spring)}
+.sheet .wl button:hover{border-color:var(--ink);transform:translateX(3px)}
+.sheet .wl img,.sheet .wl .lt{width:30px;height:30px;border-radius:8px;flex:none}
+.sheet .wl .lt{display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:700}
+.sheet .wl small{margin-left:auto;color:var(--mute);font-weight:450;font-size:12px}
+.sheet .x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:22px;line-height:1;color:var(--mute)}
+.sheet .foot{margin-top:14px;font-size:12px;color:var(--mute)}
+.sheet .empty{padding:14px;border:1px dashed var(--line);border-radius:13px;color:var(--ink-2);font-size:13.5px}
+.sheet .empty a{font-weight:600}
+
+/* toasts */
+.toasts{position:fixed;z-index:95;right:16px;bottom:16px;display:grid;gap:8px;width:min(360px,calc(100vw - 32px))}
+.toast{background:var(--plate);border:1px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:13.5px;box-shadow:5px 5px 0 rgba(23,21,15,.85);animation:tin .45s var(--spring)}
+.toast b{display:block;font-weight:650;margin-bottom:2px}
+.toast.err{border-color:var(--sell)}
+.toast.err b{color:var(--sell)}
+.toast a{font-weight:600}
+@keyframes tin{from{opacity:0;transform:translateY(12px) scale(.96)}}
+
+.grain{position:fixed;inset:0;pointer-events:none;background:url(/assets/img/grain.png);mix-blend-mode:multiply;opacity:.55;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

@@ -1,0 +1,35 @@
+/* AURO · the gate: a temple above the Aegean, the mark, the name and two doors */
+html,body{height:100%}
+body{overflow:hidden;background:linear-gradient(180deg,#5f92cf 0%,#a9c6e6 38%,#f2cfa2 62%,#1d4f78 63%,#123b5e 100%)}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 9vh;pointer-events:none}
+.hero>*{pointer-events:auto}
+/* the name, in the mark's colours, flickering like a flame in the wind */
+.word{margin:0;font:400 clamp(130px,15.5vw,240px)/.84 var(--serif);letter-spacing:-.03em;overflow:hidden;padding:.08em .06em .12em;user-select:none;filter:drop-shadow(0 3px 0 rgba(23,21,15,.9))}
+.word span{display:inline-block;color:transparent;background:linear-gradient(115deg,#b6ec3a 0%,#26bf8c 26%,#1b8ee0 50%,#26bf8c 74%,#b6ec3a 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;
+  transition:transform 1.05s var(--ease);animation:sheen 6s linear infinite,flick 5.3s steps(1,end) infinite}
+.word span:nth-child(1){transition-delay:.1s;animation-delay:0s,-.4s}
+.word span:nth-child(2){transition-delay:.17s;animation-delay:-.5s,-2.1s}
+.word span:nth-child(3){transition-delay:.24s;animation-delay:-1s,-3.6s}
+.word span:nth-child(4){transition-delay:.31s;animation-delay:-1.5s,-1.2s}
+@keyframes sheen{from{background-position:0% 0}to{background-position:150% 0}}
+@keyframes flick{0%{opacity:1}7%{opacity:.55}8%{opacity:1}9%{opacity:.8}10%{opacity:1}38%{opacity:1}39%{opacity:.35}40%{opacity:.9}41%{opacity:.6}42%{opacity:1}73%{opacity:.7}74%{opacity:1}100%{opacity:1}}
+body.intro .word span{transform:translateY(112%) rotate(8deg)}
+.word span.hop{animation:hop .7s var(--spring),flick 5.3s steps(1,end) infinite}
+@keyframes hop{40%{transform:translateY(-12%) rotate(-3deg)}}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:26px;transition:opacity .9s var(--ease) .5s,transform .9s var(--ease) .5s}
+body.intro .cta{opacity:0;transform:translateY(14px)}
+.cta .btn{--h:56px;min-width:164px;font-size:16px;padding:0 26px}
+.cta .btn.ghost{background:rgba(248,245,238,.9);border-color:rgba(23,21,15,.5)}
+.cta .btn.ghost:hover{border-color:var(--ink)}
+#connect.on{border-color:var(--ink);background:#fff}
+.fade{position:fixed;inset:0;z-index:9;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .9s var(--ease) .25s}
+body.leaving .fade{opacity:1}
+body.leaving .hero{transition:opacity .5s var(--ease),transform .7s var(--ease);opacity:0;transform:translateY(-12px)}
+@media (max-width:760px){
+  .hero{padding-bottom:16svh}
+    .word{font-size:clamp(110px,33vw,150px)}
+  .cta{margin-top:20px;width:100%;max-width:360px}
+  .cta .btn{min-width:0;flex:1;--h:54px}
+}
+@media (max-height:520px){
